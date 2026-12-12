@@ -1,0 +1,19 @@
+[project]
+name = "aws-weather-data-platform"
+version = "0.1.0"
+description = "Ingestion Lambda for the AWS weather data platform"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["src/ingest"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["handler"]

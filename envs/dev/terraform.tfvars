@@ -1,0 +1,11 @@
+environment           = "dev"
+raw_retention_days    = 30
+force_destroy         = true
+projection_start_date = "2026-12-01"
+schedule_expression   = "rate(1 hour)"
+
+cities = [
+  { name = "Muenchen", latitude = 48.1374, longitude = 11.5755 },
+  { name = "Augsburg", latitude = 48.3705, longitude = 10.8978 },
+  { name = "Ingolstadt", latitude = 48.7665, longitude = 11.4258 },
+]

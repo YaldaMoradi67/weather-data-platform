@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+github_repository = "your-github-username/aws-weather-data-platform"
+
+# Set to false if your AWS account already has the token.actions.githubusercontent.com provider.
+create_oidc_provider = true

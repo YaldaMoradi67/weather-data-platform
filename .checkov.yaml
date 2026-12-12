@@ -1,0 +1,25 @@
+# Checks skipped on purpose. Every skip has a reason, so a reviewer can see it was a
+# decision and not an oversight. Revisit these if the project grows.
+# Everything else (public access blocks, versioning, encryption, TLS-only policies,
+# least-privilege IAM, X-Ray tracing, concurrency limits, ...) passes.
+framework:
+  - terraform
+skip-path:
+  - .build
+skip-check:
+  # S3 (data, Athena results and Terraform state buckets)
+  - CKV_AWS_18   # access logging: would need another log bucket; CloudTrail covers API access
+  - CKV_AWS_144  # cross-region replication: weather data can be re-fetched; state is versioned
+  - CKV_AWS_145  # KMS CMK encryption: SSE-S3 is enough here and a CMK costs ~1 USD/month each
+  - CKV2_AWS_62  # event notifications: nothing consumes S3 events yet
+  # Lambda
+  - CKV_AWS_116  # dead-letter queue: the scheduler retries and the error alarm reports failures
+  - CKV_AWS_117  # VPC: the function only calls a public API and S3; a NAT gateway would cost ~35 USD/month
+  - CKV_AWS_173  # KMS for environment variables: they hold no secrets
+  - CKV_AWS_272  # code signing: out of scope for this project
+  # SNS / Scheduler
+  - CKV_AWS_26   # SNS encryption: CloudWatch alarms cannot publish to topics using the AWS-managed key
+  - CKV_AWS_297  # Scheduler CMK: the schedule holds no sensitive data
+  # CloudWatch Logs
+  - CKV_AWS_158  # KMS for log group: logs hold no sensitive data
+  - CKV_AWS_338  # 1-year retention: 14 days keeps cost low
