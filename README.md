@@ -1,6 +1,6 @@
 # AWS Weather Data Platform
 
-![terraform](https://github.com/<your-username>/aws-weather-data-platform/actions/workflows/terraform.yml/badge.svg)
+![terraform](https://github.com/YaldaMoradi67/weather-data-platform/actions/workflows/terraform.yml/badge.svg)
 
 A small serverless data platform on AWS, built entirely with **Terraform** and deployed through **GitHub Actions with OIDC** (no stored AWS keys).
 Every hour it fetches current weather for cities in southern Bavaria from the free [Open-Meteo API](https://open-meteo.com/), stores it in S3 and makes it queryable with SQL in Athena.
@@ -66,7 +66,7 @@ Set an [AWS Budget](https://docs.aws.amazon.com/cost-management/latest/userguide
 ### 1. Bootstrap (once, locally)
 ```bash
 cd bootstrap
-cp terraform.tfvars.example terraform.tfvars   # set github_repository = "<you>/aws-weather-data-platform"
+cp terraform.tfvars.example terraform.tfvars   # set github_repository = "<you>/weather-data-platform"
 terraform init
 terraform apply
 ```

@@ -3,7 +3,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "aws-weather-data-platform"
+      Project     = "weather-data-platform"
       Environment = var.environment
       ManagedBy   = "terraform"
     }

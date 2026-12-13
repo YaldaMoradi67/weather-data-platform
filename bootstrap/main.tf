@@ -22,7 +22,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "aws-weather-data-platform"
+      Project   = "weather-data-platform"
       Component = "bootstrap"
       ManagedBy = "terraform"
     }
