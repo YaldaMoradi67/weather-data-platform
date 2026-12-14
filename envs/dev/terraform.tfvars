@@ -9,4 +9,5 @@ cities = [
   { name = "Augsburg", latitude = 48.3705, longitude = 10.8978 },
   { name = "Ingolstadt", latitude = 48.7665, longitude = 11.4258 },
   { name = "Rosenheim", latitude = 47.8561, longitude = 12.1289 },
+  { name = "Landshut", latitude = 48.5372, longitude = 12.1522 },
 ]
