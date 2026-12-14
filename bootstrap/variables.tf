@@ -14,6 +14,14 @@ variable "github_repository" {
   }
 }
 
+
+variable "github_subject_prefix" {
+  description = "OIDC sub prefix for repos created after 15 July 2026: repo:YaldaMoradi67@170120763/weather-data-platform@1494401813. null = classic repo:<owner>/<repo>."
+  type        = string
+  default     = null
+}
+
+
 variable "github_environments" {
   description = "GitHub environments whose jobs may use the apply role."
   type        = list(string)

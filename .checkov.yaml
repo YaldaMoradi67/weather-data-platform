@@ -17,6 +17,8 @@ skip-check:
   - CKV_AWS_117  # VPC: the function only calls a public API and S3; a NAT gateway would cost ~35 USD/month
   - CKV_AWS_173  # KMS for environment variables: they hold no secrets
   - CKV_AWS_272  # code signing: out of scope for this project
+  - CKV_AWS_115  # reserved concurrency: new AWS accounts have a quota of 10 and AWS keeps 10 unreserved,
+                 # so reserving any concurrency fails there; one run per hour needs no limit
   # SNS / Scheduler
   - CKV_AWS_26   # SNS encryption: CloudWatch alarms cannot publish to topics using the AWS-managed key
   - CKV_AWS_297  # Scheduler CMK: the schedule holds no sensitive data

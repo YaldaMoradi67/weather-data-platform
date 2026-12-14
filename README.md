@@ -36,7 +36,8 @@ flowchart LR
 | Security | OIDC instead of access keys; separate read-only plan role and environment-bound apply role; least-privilege Lambda role; private, encrypted, TLS-only buckets |
 | Testing | `terraform test` with a mocked AWS provider, pytest for the Lambda, tflint and checkov (skips documented in [`.checkov.yaml`](.checkov.yaml)) |
 | Observability | CloudWatch alarm → SNS, X-Ray tracing, structured logs with 14-day retention |
-| Cost control | Serverless only, Athena scan limit per query, S3 lifecycle rules, concurrency limit of 1 |
+| Cost control | Serverless only, Athena scan limit per query, S3 lifecycle rules, 
+#concurrency limit of 1 is deleted
 | Data engineering | Date-partitioned JSON Lines, Glue partition projection (no crawler needed), SQL analysis in Athena |
 
 ## Repository layout

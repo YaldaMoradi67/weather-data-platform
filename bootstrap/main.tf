@@ -34,6 +34,7 @@ data "aws_caller_identity" "current" {}
 locals {
   account_id   = data.aws_caller_identity.current.account_id
   github_oidc  = "token.actions.githubusercontent.com"
+  sub_prefix   = coalesce(var.github_subject_prefix, "repo:${var.github_repository}")
   provider_arn = var.create_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : "arn:aws:iam::${local.account_id}:oidc-provider/${local.github_oidc}"
 }
 
@@ -159,7 +160,7 @@ data "aws_iam_policy_document" "plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "${local.github_oidc}:sub"
-      values   = ["repo:${var.github_repository}:pull_request"]
+      values   = ["${local.sub_prefix}:pull_request"]
     }
   }
 }
@@ -202,7 +203,7 @@ data "aws_iam_policy_document" "apply_trust" {
       test     = "StringEquals"
       variable = "${local.github_oidc}:sub"
       values = [
-        for env in var.github_environments : "repo:${var.github_repository}:environment:${env}"
+        for env in var.github_environments : "${local.sub_prefix}:environment:${env}"
       ]
     }
   }

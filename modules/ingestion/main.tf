@@ -74,7 +74,7 @@ resource "aws_lambda_function" "ingest" {
   memory_size      = 128
 
   # One run at a time is enough for an hourly job and caps cost if something loops.
-  reserved_concurrent_executions = 1
+  # reserved_concurrent_executions = 1
 
   environment {
     variables = {
