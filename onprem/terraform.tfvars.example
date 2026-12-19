@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+state_bucket = "weather-tfstate-xxxxxxxxxxxx" # terraform -chdir=bootstrap output -raw state_bucket_name
+
+# Only if /var/run/docker.sock does not exist on your Mac:
+# docker_host = "unix:///Users/<you>/.docker/run/docker.sock"

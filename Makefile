@@ -11,7 +11,7 @@ fmt: ## Format Terraform and Python
 	ruff format .
 
 validate: ## terraform validate all roots
-	@for d in bootstrap envs/dev envs/prod; do \
+	@for d in bootstrap envs/dev envs/prod onprem; do \
 		terraform -chdir=$$d init -backend=false -input=false >/dev/null && terraform -chdir=$$d validate || exit 1; \
 	done
 

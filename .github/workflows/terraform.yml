@@ -41,7 +41,7 @@ jobs:
 
       - name: terraform validate
         run: |
-          for dir in bootstrap envs/dev envs/prod; do
+          for dir in bootstrap envs/dev envs/prod onprem; do
             echo "::group::$dir"
             terraform -chdir="$dir" init -backend=false -input=false
             terraform -chdir="$dir" validate
