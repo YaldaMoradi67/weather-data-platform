@@ -127,3 +127,26 @@ The state bucket has `prevent_destroy`. Remove that line before destroying boots
 - Transform raw JSON into Parquet with a daily job and compare Athena scan costs
 - Data quality checks (e.g. missing hours, implausible temperatures) with an alarm
 - Permissions boundary for the apply role
+
+
+
+## Local dashboard
+
+A small [Streamlit](https://streamlit.io/) app in `dashboard/` queries Athena and shows the latest values, a chart over time and daily statistics per city.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r dashboard/requirements.txt
+
+WEATHER_DASHBOARD_DEMO=1 streamlit run dashboard/app.py   # simulated data, no AWS needed
+streamlit run dashboard/app.py                            # real data from Athena (uses your AWS login)
+```
+
+It uses the `weather-<env>` workgroup and `weather_<env>_weather` database, filters every query on the `dt` partition, and caches results for 10 minutes, so each refresh scans only a few KB.
+
+
+
+
+## Hybrid scenario: on-prem site
+
+[`onprem/`](onprem/README.md) adds a simulated on-prem site (Docker on your machine): a Postgres database with sensor readings and an export job that sends new rows to S3. The site authenticates with a **certificate through IAM Roles Anywhere**, with no AWS keys on-prem. One Terraform configuration manages both sides with five providers (`docker`, `postgresql`, `tls`, `random`, `aws`). The dashboard's **Hybrid** tab compares the on-prem readings with the Open-Meteo data from the cloud. See [ADR 0004](docs/decisions/0004-hybrid-roles-anywhere.md) for why Roles Anywhere instead of a VPN or access keys.

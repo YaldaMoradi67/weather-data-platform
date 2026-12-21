@@ -11,6 +11,7 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 bootstrap/terraform.tfvars
+onprem/terraform.tfvars
 .build/
 
 # Python
